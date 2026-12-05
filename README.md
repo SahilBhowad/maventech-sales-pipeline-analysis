@@ -1,10 +1,10 @@
-# 💼 MavenTech Sales Pipeline Analysis
+# MavenTech Sales Pipeline Analysis
 
-### Where the revenue comes from, what sells, who delivers and where the open pipeline sits
+*Where the revenue comes from, what sells, who delivers and where the open pipeline sits*
 
 **End-to-end analysis of 8,800 sales opportunities (2017) using SQL Server (star schema, views, stored procedures) and a 4-page Power BI dashboard, to find what drives $10M in revenue, which deals are won or lost, and where the open pipeline sits.**
 
-📊 [View Dashboard ](https://github.com/SahilBhowad/maventech-sales-pipeline-analysis/blob/main/powerbi/MavenTech%20Sales%20Pipeline.pdf) | 📥 [Download Power BI File](https://github.com/SahilBhowad/maventech-sales-pipeline-analysis/blob/main/powerbi/MavenTech%20Sales%20Pipeline.pbix) | 🗄️ [View SQL Scripts](https://github.com/SahilBhowad/maventech-sales-pipeline-analysis/tree/main/sql) | 📦 8,800 Opportunities Analyzed
+📊 [View Dashboard](https://github.com/SahilBhowad/maventech-sales-pipeline-analysis/blob/main/powerbi/MavenTech%20Sales%20Pipeline.pdf) | 📥 [Download Power BI File](https://github.com/SahilBhowad/maventech-sales-pipeline-analysis/blob/main/powerbi/MavenTech%20Sales%20Pipeline.pbix) | 🗄️ [View SQL Scripts](https://github.com/SahilBhowad/maventech-sales-pipeline-analysis/tree/main/sql) | 📦 8,800 Opportunities Analyzed
 
 ---
 
@@ -18,18 +18,21 @@ Imagine you are the sales analyst at MavenTech, a company that sells computer ha
 
 ---
 
-![Executive Overview](https://github.com/SahilBhowad/maventech-sales-pipeline-analysis/blob/main/images/01_executive_overview.jpg)
+<!-- TODO: confirm the image filename in your repo -->
+![Executive Overview](images/executive_overview.png)
 
 ---
 
 ## 💡 The Story in One Minute
 
-* **How healthy is the pipeline?** The team won **4,238 deals for $10.01M**, a **63.15%** win rate on closed deals. Another **2,089 deals ($4.97M at list price)** are still open.
-* **When does revenue come in?** At quarter-end. June ($1.34M), September ($1.24M) and March/December ($1.13M each) are the peaks, and the month after each of March, June and September drops **36-48%**. Sales look deadline-driven, not steady.
-* **Which product carries the business?** **GTX Pro** brings $3.51M (about 35%), and the top 3 products bring about 83%. MG Special has the best win rate but only about $44K in revenue, because it lists at $55.
-* **Is price the problem?** No. Won deals close at **99.82% of list price**. 50.3% of won deals closed below list, 48.1% above and 1.5% at list. The average discount is about 0.4%.
-* **Who delivers?** Revenue is concentrated. The top agent brings **$1.15M (11.5%)**, while the bottom five bring $0.12-0.19M each. Melvin Marxen's team leads with $2.25M (22.5%), and Dustin Brinkmann's team has $1.09M.
-* **What about the open pipeline?** **76%** of open deals are Engaging and **24%** are still Prospecting. Won deals take longer to close than lost ones (**51.8 vs 41.5 days**), so a slow deal is not necessarily a dying deal.
+Here is the short version before the detail.
+
+* **How healthy is the pipeline?** The team won **4,238 deals for $10.01M**, a **63.15%** win rate on closed deals. Another 2,089 deals ($4.97M at list price) are still open.
+* **When does revenue come in?** At quarter-end. June ($1.34M), September ($1.24M) and March/December ($1.13M each) are the peaks, and the month after each of March, June and September drops 36-48%. Sales look deadline-driven, not steady.
+* **Which product carries the business?** **GTX Pro** brings **$3.51M** (about 35%), and the top 3 products bring about 83%. MG Special has the best win rate but only about $44K in revenue, because it lists at $55.
+* **Is price the problem?** No. Won deals close at **99.82%** of list price. 50.3% of won deals closed below list, 48.1% above and 1.5% at list. The average discount is about 0.4%.
+* **Who delivers?** Revenue is concentrated. The top agent brings $1.15M (11.5%), while the bottom five bring $0.12-0.19M each. Melvin Marxen's team leads with $2.25M (22.5%), and Dustin Brinkmann's team has $1.09M.
+* **What about the open pipeline?** 76% of open deals are Engaging and 24% are still Prospecting. Won deals take longer to close than lost ones (51.8 vs 41.5 days), so a slow deal is not necessarily a dying deal.
 
 These are patterns in one year of CRM data, not proof of why they happen.
 
@@ -37,47 +40,38 @@ These are patterns in one year of CRM data, not proof of why they happen.
 
 ## 🛠️ Tools & Approach
 
+Here is how I got from the raw data to those results.
+
 | Stage | What I did |
 |---|---|
-| Staging (`stg`) | Loaded the 4 CSV files exactly as they are, every column as text. Never modified |
+| Staging (stg) | Loaded the 4 CSV files exactly as they are, every column as text. Never modified |
 | Profiling | Checked every column for duplicates, missing values, spaces, spelling and date logic before cleaning |
-| Cleaning (`clean`) | Fixed data types, trimmed text, corrected 2 spelling problems, kept expected NULLs as NULL |
+| Cleaning (clean) | Fixed data types, trimmed text, corrected 2 spelling problems, kept expected NULLs as NULL |
 | Features | Built `is_won`, `is_lost`, `is_open`, `sales_cycle_days`, `discount_pct`, `is_subsidiary` and `employee_size_bucket` |
-| Star schema (`dw`) | 1 fact table (one row per opportunity) and 4 dimensions (products, agents, accounts, date) with surrogate and foreign keys |
+| Star schema (dw) | 1 fact table (one row per opportunity) and 4 dimensions (products, agents, accounts, date) with surrogate and foreign keys |
 | Validation | 25 PASS/FAIL checks comparing CSV, stg, clean and dw (row counts, keys, revenue totals, business rules) |
-| Reporting (`rpt`) | 8 views and 4 stored procedures with parameters, window functions and error handling |
+| Reporting (rpt) | 8 views and 4 stored procedures with parameters, window functions and error handling |
 | Dashboard | 4-page Power BI report with DAX measures, a custom dark theme, synced slicers and a page navigator |
 
 <details>
 <summary><b>📋 Full workflow: what I did, step by step (click to expand)</b></summary>
 
-1. **Created the database** with 4 schemas: `stg` (raw), `clean`, `dw` (star schema) and `rpt` (views and procedures).
-2. **Loaded the raw CSVs** with `BULK INSERT` and checked the row counts (85 / 7 / 35 / 8,800).
-3. **Profiled the raw data** column by column. `GTXPro` is a spelling of `GTX Pro` (1,480 deals), `technolgy` is a typo for `technology` (12 accounts), and missing values only appear in open deals, which is expected.
-4. **Cleaned** into typed tables. Missing values stay NULL and are never set to 0.
-5. **Built features**: deal flags, sales cycle days, discount vs list price and account size buckets.
-6. **Built the star schema** with surrogate keys, so a spelling difference can never break a join.
-7. **Validated** with 27 checks. All pass, so no rows or revenue were lost between layers.
-8. **Wrote 8 views and 4 stored procedures**, each answering one business question.
-9. **Built the Power BI report** on the `dw` tables with DAX measures, and checked the KPIs against SQL.
+<!-- Paste your existing "Full workflow" content here -->
 
 </details>
 
 <details>
 <summary><b>📖 The metrics in simple words (click to expand)</b></summary>
 
-* **Win rate:** won deals divided by closed deals (won + lost). Open deals are not counted.
-* **Net price realization:** total won revenue divided by the total list price of those same deals. 100% means deals closed at list price.
-* **Won deals above / below list:** share of won deals that closed above or below the product's list price.
-* **Sales cycle days:** days between engage date and close date. Only closed deals have one.
-* **Open pipeline (list value):** the list price of all open deals. It is a size estimate, not a forecast.
-* **Engaging / Prospecting:** the two open stages. Engaging deals are in active talks with the customer, Prospecting deals are not yet.
+<!-- Paste your existing "The metrics in simple words" content here -->
 
 </details>
 
 ---
 
 ## 🔎 Findings
+
+Each finding below pairs the evidence with a recommendation.
 
 | # | Finding | Evidence | Recommendation |
 |---|---|---|---|
@@ -94,7 +88,7 @@ These are patterns in one year of CRM data, not proof of why they happen.
 
 ## 🗄️ SQL Highlight
 
-All analysis sits on a star schema. Each reporting view answers one business question, and each query has a short insight line.
+The same numbers were rebuilt in SQL as an independent check. All analysis sits on a star schema. Each reporting view answers one business question, and each query has a short insight line.
 
 ```sql
 -- Who is leading, and who lags behind their own team?
@@ -109,15 +103,17 @@ FROM agent_stats;
 
 **What is in the SQL layer**
 
-* **25 validation checks**, all PASS (row counts, keys, revenue totals, business rules)
-* **8 views** in `rpt`: win rate by product, pipeline by stage, revenue by sector and region, sales cycle, discount analysis, agent and team ranking, monthly revenue, open pipeline by agent
-* **4 stored procedures** with optional parameters and `THROW` error handling: agent performance, account deal history, manager scorecard, sector performance
+* 25 validation checks, all PASS (row counts, keys, revenue totals, business rules)
+* 8 views in `rpt`: win rate by product, pipeline by stage, revenue by sector and region, sales cycle, discount analysis, agent and team ranking, monthly revenue, open pipeline by agent
+* 4 stored procedures with optional parameters and `THROW` error handling: agent performance, account deal history, manager scorecard, sector performance
 
-Full files: [`sql/`](https://github.com/SahilBhowad/maventech-sales-pipeline-analysis/tree/main/sql)
+Full files: `sql/`
 
 ---
 
 ## 📊 Dashboard Features
+
+The dashboard puts the findings in one place for the reader.
 
 | Page | Business question | What you see |
 |---|---|---|
@@ -126,9 +122,12 @@ Full files: [`sql/`](https://github.com/SahilBhowad/maventech-sales-pipeline-ana
 | 3. Sales Team | Who is driving results and who is lagging? | Top 5 and bottom 5 agents, win rate vs deals scatter with average lines, revenue by manager |
 | 4. Pipeline Health | Where is the open pipeline sitting? | Open deals and pipeline value, stage split, deals by engage month, sales cycle by product, top 10 agents by open pipeline |
 
-![Revenue Drivers](https://github.com/SahilBhowad/maventech-sales-pipeline-analysis/blob/main/images/02_revenue_drivers.jpg)
-![Sales Team](https://github.com/SahilBhowad/maventech-sales-pipeline-analysis/blob/main/images/03_sales_team.jpg)
-![Pipeline Health](https://github.com/SahilBhowad/maventech-sales-pipeline-analysis/blob/main/images/04_pipeline_health.jpg)
+<!-- TODO: confirm the image filenames in your repo -->
+![Revenue Drivers](images/revenue_drivers.png)
+
+![Sales Team](images/sales_team.png)
+
+![Pipeline Health](images/pipeline_health.png)
 
 * **Slicers:** close month, regional office, product series, sector and manager
 * **Navigation:** page navigator in every header
@@ -145,17 +144,19 @@ Tip: pick a regional office or a manager in the slicers and watch every chart on
 * `technolgy` appeared in 12 accounts and was standardized to `technology`.
 * Open deals (2,089) have no close date or close value, and 500 Prospecting deals have no engage date. This is expected, so they stay NULL.
 * About 1,400 open deals have no account assigned yet, which is also expected at that stage.
-* Account `revenue` is stored in millions of dollars in the source.
+* Account revenue is stored in millions of dollars in the source.
 
 ---
 
 ## ⚠️ Limitations & Next Steps
 
+These findings should be read with the limits below in mind.
+
 **Limitations**
 
-* The data shows **patterns, not causes**. It has no information about pricing rules, customer budgets or sales activity.
-* It covers **one year (2017)**, so I cannot say if performance is improving.
-* Open pipeline value uses **list price**. It is not a forecast, because deals close slightly above or below list.
+* The data shows patterns, not causes. It has no information about pricing rules, customer budgets or sales activity.
+* It covers one year (2017), so I cannot say if performance is improving.
+* Open pipeline value uses list price. It is not a forecast, because deals close slightly above or below list.
 * Quarter-end spikes are clear, but the data cannot say whether they come from deadlines, quotas or buyer budgets.
 * Products with few deals (GTK 500 has 25) should not be compared by rate.
 * Dashboard takeaways are written for the full year and all regions, and do not change with the slicers.
@@ -169,6 +170,8 @@ Tip: pick a regional office or a manager in the slicers and watch every chart on
 ---
 
 ## 🎓 What I Learned
+
+Looking back, these are the main lessons from the project.
 
 * Building a staging → clean → star schema → reporting pipeline, and proving it loses no data with PASS/FAIL checks.
 * Why `AVG` on an integer column truncates in SQL Server, and why I cast first.
@@ -211,11 +214,11 @@ MavenTech-Sales-Pipeline/
 ## 🚀 How to Run
 
 1. Open SQL Server Management Studio (SSMS) and run `sql/00_create_database_and_schemas.sql`.
-2. In `sql/01_load_stg.sql`, change the CSV path to the `data/raw` folder on your computer. Then run scripts `01` to `09` in order.
+2. In `sql/01_load_stg.sql`, change the CSV path to the `data/raw` folder on your computer. Then run scripts 01 to 09 in order.
 3. Cleaning is done in SQL (`03_clean.sql`), so only the raw files are included.
 4. Check that all 27 checks in `07_validation.sql` show PASS.
 5. Open `powerbi/MavenTech Sales Pipeline.pbix` in Power BI Desktop and point the data source to your `maventech_crm` database (`dw` schema).
-6. To rebuild the visuals, create the DAX measures (`Total Revenue`, `Win Rate %`, `Net Price Realization %`, `Won Deals Above List %`, `Open Deals`) on the `dw` tables.
+6. To rebuild the visuals, create the DAX measures (Total Revenue, Win Rate %, Net Price Realization %, Won Deals Above List %, Open Deals) on the `dw` tables.
 
 ---
 
