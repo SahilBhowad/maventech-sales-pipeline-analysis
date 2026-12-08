@@ -44,7 +44,7 @@ These are patterns in one year of CRM data, not proof of why they happen.
 | Cleaning (`clean`) | Fixed data types, trimmed text, corrected 2 spelling problems, kept expected NULLs as NULL |
 | Features | Built `is_won`, `is_lost`, `is_open`, `sales_cycle_days`, `discount_pct`, `is_subsidiary` and `employee_size_bucket` |
 | Star schema (`dw`) | 1 fact table (one row per opportunity) and 4 dimensions (products, agents, accounts, date) with surrogate and foreign keys |
-| Validation | 27 PASS/FAIL checks comparing CSV, stg, clean and dw (row counts, keys, revenue totals, business rules) |
+| Validation | 25 PASS/FAIL checks comparing CSV, stg, clean and dw (row counts, keys, revenue totals, business rules) |
 | Reporting (`rpt`) | 8 views and 4 stored procedures with parameters, window functions and error handling |
 | Dashboard | 4-page Power BI report with a custom dark theme, synced slicers and a page navigator |
 
@@ -57,7 +57,7 @@ These are patterns in one year of CRM data, not proof of why they happen.
 4. **Cleaned** into typed tables. Missing values stay NULL and are never set to 0.
 5. **Built features:** deal flags, sales cycle days, discount vs list price and account size buckets.
 6. **Built the star schema** with surrogate keys so a spelling difference can never break a join.
-7. **Validated** with 27 checks. All pass, so no rows or revenue were lost between layers.
+7. **Validated** with 25 checks. All pass, so no rows or revenue were lost between layers.
 8. **Wrote 8 views and 4 stored procedures**, each answering one business question.
 9. **Built the Power BI report** on the `dw` tables with DAX measures, and checked the KPIs against SQL.
 
@@ -109,7 +109,7 @@ FROM agent_stats;
 
 **What is in the SQL layer**
 
-* 27 validation checks, all PASS
+* 25 validation checks, all PASS
 * 8 views in `rpt`: win rate by product, pipeline by stage, revenue by sector and region, sales cycle, discount analysis, agent and team ranking, monthly revenue, open pipeline by agent
 * 4 stored procedures with optional parameters and `THROW` error handling: agent performance, account deal history, manager scorecard, sector performance
 
@@ -216,7 +216,7 @@ MavenTech-Sales-Pipeline/
 
 1. **SQL Server:** open SSMS and run `sql/00_create_database_and_schemas.sql`.
 2. In `sql/01_load_stg.sql`, change the CSV path to the `data/raw` folder on your computer, then run scripts `01` to `09` in order. Cleaning is done in SQL (`03_clean.sql`), so only the raw files are included.
-3. Check that all 27 checks in `07_validation.sql` show PASS.
+3. Check that all 25 checks in `07_validation.sql` show PASS.
 4. **Power BI:** open `powerbi/MavenTech Sales Pipeline.pbix` in Power BI Desktop and point the data source to your `maventech_crm` database (`dw` schema).
 5. No Power BI? Open the PDF in `powerbi/` or the screenshots in `images/`.
 
