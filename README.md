@@ -10,11 +10,11 @@
 
 ## 📌 The Business Problem
 
-Imagine you are the sales analyst at MavenTech, a company that sells computer hardware to business customers. The sales director has a CRM export and wants answers before planning next year:
+Imagine you are the data analyst at MavenTech, a company that sells computer hardware to business customers. The sales director has a CRM export and wants answers before planning next year:
 
 > **How healthy is the pipeline? What sells, to whom and at what price? Who is driving results and who is lagging? Where is the open pipeline sitting?**
 
-**Data:** 4 CRM tables: `sales_pipeline` (8,800 opportunities), `accounts` (85 customers), `products` (7 products) and `sales_teams` (35 agents, 6 managers, 3 regional offices). Deals were engaged between Oct 2016 and Dec 2017 and closed between Mar and Dec 2017.
+**Data:** 4 CRM tables: `sales_pipeline` (8,800 opportunities), `accounts` (85 customers), `products` (7 products) and `sales_teams` (35 agents listed, 6 managers, 3 regional offices). Deals were engaged between Oct 2016 and Dec 2017 and closed between Mar and Dec 2017.
 
 ---
 
@@ -25,11 +25,11 @@ Imagine you are the sales analyst at MavenTech, a company that sells computer ha
 ## 💡 The Story in One Minute
 
 * **How healthy is the pipeline?** The team won **4,238 deals for $10.01M**, a **63.15%** win rate on closed deals. Another **2,089 deals ($4.97M at list price)** are still open.
-* **When does revenue come in?** At quarter-end. March, June, September and December are the peaks ($1.13M to $1.34M), and the month after the first three falls **36-48%**. Sales look deadline-driven, not steady.
+* **When does revenue come in?** At quarter-end. March, June, September and December are the peaks ($1.13M to $1.34M), and the month after the first three falls **36-48%**. Revenue is uneven rather than steady, with a peak at each quarter-end.
 * **Which product carries the business?** **GTX Pro** brings $3.51M (about 35%), and the top 3 products bring about 83%. MG Special wins most often but earns only about $44K because it lists at $55.
-* **Is price the problem?** No. Won deals close at **99.82% of list price**. 50.3% of won deals closed below list, 48.1% above and 1.5% at list. The average discount is about 0.4%.
+* **How much are we discounting?** Very little. Won deals close at **99.82% of list price**. 50.3% of won deals closed below list, 48.1% above and 1.5% at list. The average discount is about 0.4%. Discounts are measured on won deals only.
 * **Who delivers?** Revenue is concentrated. The top agent brings **$1.15M (11.5%)** while the bottom five bring $0.12-0.19M each. Melvin Marxen's team leads with $2.25M (22.5%), and Dustin Brinkmann's team has $1.09M.
-* **What about the open pipeline?** **76%** of open deals are Engaging and **24%** are still Prospecting. Won deals take longer to close than lost ones (**51.8 vs 41.5 days**), so a slow deal is not necessarily a dying deal.
+* **What about the open pipeline?** **76%** of open deals are Engaging and **24%** are still Prospecting. Won deals take longer to close than lost ones in every product (**48-64 days vs 35-46 days**), so a slow deal is not necessarily a dying deal.
 
 These are patterns in one year of CRM data, not proof of why they happen.
 
@@ -81,14 +81,14 @@ These are patterns in one year of CRM data, not proof of why they happen.
 
 | # | Finding | Evidence | Recommendation |
 |---|---|---|---|
-| 1 | Revenue is driven by quarter-ends | Peaks: Mar $1.13M, Jun $1.34M, Sep $1.24M, Dec $1.13M. The months after fall to $0.70-0.73M (-36% to -48%) | Plan pipeline and capacity around quarter-ends, and build early-stage deals in the slow months |
-| 2 | Win rate is healthy and similar across sectors | 63.15% overall (4,238 won / 2,473 lost). By sector it ranges only from 61.2% to 64.9% | Sector does not decide a win, so look at product and agent instead |
+| 1 | Revenue peaks at quarter-ends | Peaks: Mar $1.13M, Jun $1.34M, Sep $1.24M, Dec $1.13M. The months after fall to $0.70-0.73M (-36% to -48%) | Plan pipeline and capacity around quarter-ends, and build early-stage deals in the slow months |
+| 2 | Win rate is healthy and similar across sectors | 63.15% overall (4,238 won / 2,473 lost). By sector it ranges only from 61.2% to 64.9% | Sector does not separate winners from losers, so look at product and agent next |
 | 3 | A few products carry the revenue | GTX Pro $3.51M, GTX Plus Pro $2.63M, MG Advanced $2.21M. MG Special wins most often (64.8%) but earns about $44K | Do not judge products by win rate alone |
-| 4 | Pricing is not the lever | Net price realization 99.82%. 50.3% of won deals below list, 48.1% above, 1.5% at list. Average discount about 0.4% | Skip discount-control programs and focus on volume and timing |
-| 5 | No single region is a risk | West $3.57M, Central $3.35M, East $3.09M. Top sectors: retail $1.87M, medical $1.36M | Keep the regional mix and look at sector mix per region for upsell |
+| 4 | Discounts are small | Net price realization 99.82%. 50.3% of won deals below list, 48.1% above, 1.5% at list. Average discount about 0.4% | Discount control would add little, so focus on volume and timing |
+| 5 | Revenue is spread fairly evenly across regions | West $3.57M, Central $3.35M, East $3.09M. Top sectors: retail $1.87M, medical $1.36M | Keep the regional mix and look at sector mix per region for upsell |
 | 6 | Revenue depends on a few people | Top agent $1.15M (11.5% of revenue). Bottom 5 agents $0.12-0.19M each. Manager teams range from $1.09M to $2.25M | Coach the bottom agents with the practices of the top ones |
 | 7 | The open pipeline is large and mostly Engaging | 2,089 open deals, $4.97M at list price, 76% Engaging, 24% Prospecting | Review the largest Engaging deals per agent first |
-| 8 | Won deals take longer than lost ones | 51.8 days (won) vs 41.5 days (lost), and won is longer in every product | Do not drop a deal just because it is slow |
+| 8 | Won deals take longer than lost ones | 48-64 days (won) vs 35-46 days (lost) by product, and won is longer in every product | Do not drop a deal just because it is slow |
 
 ---
 
@@ -156,7 +156,8 @@ Tip: pick a regional office or a manager in the slicers and watch every chart on
 * The data shows **patterns, not causes**. It has no information on pricing rules, customer budgets or sales activity.
 * It covers **one year (2017)**, so I cannot say if performance is improving.
 * Open pipeline value uses **list price**. It is not a forecast, because real deals close slightly above or below list.
-* Quarter-end spikes are visible, but the data cannot say whether they come from deadlines, quotas or buyer budgets.
+* Quarter-end peaks are visible, but the data cannot say whether they come from deadlines, quotas or buyer budgets.
+* Discounts are calculated for **won deals only**, so the data cannot show whether price caused any lost deal.
 * Products with few deals (GTK 500 has 25) should not be compared by rate.
 * Dashboard takeaways are written for the full year and all regions, and do not change with slicers.
 
