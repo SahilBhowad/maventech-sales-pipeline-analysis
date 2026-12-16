@@ -83,7 +83,7 @@ These are patterns in one year of CRM data, not proof of why they happen.
 |---|---|---|---|
 | 1 | Revenue peaks at quarter-ends | Peaks: Mar $1.13M, Jun $1.34M, Sep $1.24M, Dec $1.13M. The months after fall to $0.70-0.73M (-36% to -48%) | Plan pipeline and capacity around quarter-ends, and build early-stage deals in the slow months |
 | 2 | Win rate is healthy and similar across sectors | 63.15% overall (4,238 won / 2,473 lost). By sector it ranges only from 61.2% to 64.9% | Sector does not separate winners from losers, so look at product and agent next |
-| 3 | A few products carry the revenue | GTX Pro $3.51M, GTX Plus Pro $2.63M, MG Advanced $2.21M. MG Special wins most often (64.8%) but earns about $44K | Do not judge products by win rate alone |
+| 3 | A few products carry the revenue | GTX Pro $3.51M, GTX Plus Pro $2.63M, MG Advanced $2.22M. MG Special wins most often (64.8%) but earns about $44K | Do not judge products by win rate alone |
 | 4 | Discounts are small | Net price realization 99.82%. 50.3% of won deals below list, 48.1% above, 1.5% at list. Average discount about 0.4% | Discount control would add little, so focus on volume and timing |
 | 5 | Revenue is spread fairly evenly across regions | West $3.57M, Central $3.35M, East $3.09M. Top sectors: retail $1.87M, medical $1.36M | Keep the regional mix and look at sector mix per region for upsell |
 | 6 | Revenue depends on a few people | Top agent $1.15M (11.5% of revenue). Bottom 5 agents $0.12-0.19M each. Manager teams range from $1.09M to $2.25M | Coach the bottom agents with the practices of the top ones |
